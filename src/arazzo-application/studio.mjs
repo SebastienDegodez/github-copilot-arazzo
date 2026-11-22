@@ -14,6 +14,7 @@
 //   clock.now() -> Date
 import { findOperation, operationIdFor, readSource } from '../arazzo-domain/catalog.mjs'
 import * as edits from '../arazzo-domain/document.mjs'
+import { proposeExamples } from '../arazzo-domain/examples.mjs'
 import { record, redo, startHistory, undo } from '../arazzo-domain/history.mjs'
 import { layoutWorkflow } from '../arazzo-domain/layout.mjs'
 import { listOf, mapOf, objectsOf } from '../arazzo-domain/lists.mjs'
@@ -312,6 +313,9 @@ export const createStudio = ({ documents, codec, sources, preferences, assistant
     addWorkflowOutput: async (input) => editWorkflow(input, (doc, id) => edits.addWorkflowOutput(doc, id, input)),
     addSuccessCriterion: async (input) => editWorkflow(input, (doc, id) => edits.addSuccessCriterion(doc, id, input)),
     addAction: async (input) => editWorkflow(input, (doc, id) => edits.addAction(doc, id, input)),
+
+    /** The examples the canvas proposes for a workflow; nothing is written until one is accepted. */
+    proposeExamples: async ({ workflowId }) => proposeExamples(edits.findWorkflow(editable(), workflowId)),
 
     /** Hands a question to Copilot with what it needs to answer: the document, the step and their problems. */
     async ask({ question, stepId }) {
